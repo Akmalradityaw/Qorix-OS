@@ -1,0 +1,32 @@
+name: Build Check
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y nasm gcc gcc-multilib binutils grub-pc-bin grub-common xorriso make
+
+      - name: Build kernel and ISO
+        run: make clean && make
+
+      - name: Verify build artifacts
+        run: |
+          test -f kernel.bin
+          test -f qorix.iso
+          for bin in hello.bin app.bin note.bin fault.bin calc.bin; do
+            test -f "build/$bin"
+          done
+          ls -lh kernel.bin qorix.iso build/*.bin
