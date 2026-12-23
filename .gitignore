@@ -1,0 +1,7 @@
+build/
+kernel.bin
+qorix.iso
+disk.img
+iso/boot/kernel.bin
+*.o
+.codegraph/
